@@ -59,6 +59,10 @@ class ActionExecutor(
                 AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN,
                 R.string.error_lock_screen_failed
             )
+            is KeyAction.OpenQuickSettings -> performGlobalAction(
+                AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS,
+                R.string.error_quick_settings_failed
+            )
             is KeyAction.MediaPlayPause ->
                 dispatchMediaKey(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
             is KeyAction.MediaNext -> dispatchMediaKey(KeyEvent.KEYCODE_MEDIA_NEXT)

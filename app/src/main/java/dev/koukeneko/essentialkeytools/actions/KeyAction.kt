@@ -43,6 +43,12 @@ sealed interface KeyAction {
         const val ID: String = "lock_screen"
     }
 
+    /** Opens the Quick Settings panel via the accessibility global action. */
+    data object OpenQuickSettings : KeyAction {
+        override val id: String = ID
+        const val ID: String = "open_quick_settings"
+    }
+
     /** Sends a play/pause media key to the active media session. */
     data object MediaPlayPause : KeyAction {
         override val id: String = ID
@@ -108,6 +114,7 @@ sealed interface KeyAction {
             ToggleFlashlight.ID -> ToggleFlashlight
             TakeScreenshot.ID -> TakeScreenshot
             LockScreen.ID -> LockScreen
+            OpenQuickSettings.ID -> OpenQuickSettings
             MediaPlayPause.ID -> MediaPlayPause
             MediaNext.ID -> MediaNext
             MediaPrevious.ID -> MediaPrevious

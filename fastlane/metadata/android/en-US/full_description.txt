@@ -12,6 +12,7 @@ What each press can do
 * Toggle the flashlight
 * Take a screenshot
 * Lock the screen
+* Open Quick Settings
 * Play or pause, skip to the next or previous track
 * Cycle the ringer between ring, vibrate and silent
 * Toggle mute
@@ -29,7 +30,7 @@ Why the app asks for accessibility access
 
 Essential Key Tools uses Android's AccessibilityService API only to detect Essential Key presses while the app is not open and run the shortcut you selected. When enabled, it receives which hardware button was pressed or released and when. This lets it tell a single, double, triple, or long press apart.
 
-Key presses are processed immediately on your device. Hardware key-event details are not saved, uploaded, or shared. Your shortcuts and the Essential Key identifier you confirm during setup are stored only on your device. The app does not read screen content, text fields, or anything you type. Screenshot and Lock screen run only when you choose one of them as a shortcut.
+Key presses are processed immediately on your device. Hardware key-event details are not saved, uploaded, or shared. Your shortcuts and the Essential Key identifier you confirm during setup are stored only on your device. The app does not read screen content, text fields, or anything you type. Screenshot, Lock screen, and Open Quick Settings run only when you choose one of them as a shortcut.
 
 You decide whether to use accessibility access during setup. Choosing not to use it does not enable the service.
 

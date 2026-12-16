@@ -1,6 +1,6 @@
 # Privacy Policy — Essential Key Tools
 
-_Last updated: 7 October 2026_
+_Last updated: 16 December 2026_
 
 Essential Key Tools ("the app") is a free, open-source Android app that remaps the Nothing Phone
 Essential Key. This policy explains what the app does — and does not do — with your data.
@@ -60,9 +60,9 @@ The app uses an Accessibility Service to receive hardware key events, including 
 code, press or release state, and event time. These events are processed on your device, including
 when the app is not open, to recognise a single, double, triple, or long press of your hardware
 Essential Key and run the action you assigned. The service follows only the fixed gesture-to-action
-mapping you set; it does not choose or plan actions. If you assign Screenshot or Lock screen, the
-service invokes the corresponding Android accessibility system action only after it recognises that
-assigned gesture. The service:
+mapping you set; it does not choose or plan actions. If you assign Screenshot, Lock screen, or Open
+Quick Settings, the service invokes the corresponding Android accessibility system action only after
+it recognises that assigned gesture. The service:
 
 - does not read screen content or typed text;
 - does not keep a history or log of hardware key events;

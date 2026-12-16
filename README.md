@@ -55,9 +55,9 @@ as consent.
 ### Four gestures, four shortcuts
 
 Give single press, double press, triple press, and long press their own actions. Launch an app,
-toggle the flashlight, take a screenshot, lock the screen, play or pause, skip to the next or
-previous track, cycle the ringer between ring, vibrate, and silent, toggle mute, open the camera,
-or start the voice assistant.
+toggle the flashlight, take a screenshot, lock the screen, open Quick Settings, play or pause, skip
+to the next or previous track, cycle the ringer between ring, vibrate, and silent, toggle mute, open
+the camera, or start the voice assistant.
 
 ### Three gestures with nothing to disable
 
@@ -125,7 +125,7 @@ The first-run guide starts with language selection and a short introduction. Its
 - why Essential Key detection needs Android's accessibility service;
 - which hardware-key information the app receives and how it is used;
 - what is stored on the device;
-- when screenshot or lock-screen actions can run; and
+- when screenshot, lock-screen, or Quick Settings actions can run; and
 - exactly what happens after either choice.
 
 Two separate actions are always shown:
@@ -142,7 +142,8 @@ change your choice later from the home screen.
   shared.
 - Only the Essential Key identifier confirmed in Key Setup is saved locally.
 - The app does not read screen content, text fields, or text you type.
-- Screenshot and lock-screen actions run only when you explicitly assign them to a gesture.
+- Screenshot, lock-screen, and Quick Settings actions run only when you explicitly assign them to a
+  gesture.
 - There are no accounts, analytics, ads, or tracking.
 
 Read the complete [Privacy Policy](PRIVACY.md).

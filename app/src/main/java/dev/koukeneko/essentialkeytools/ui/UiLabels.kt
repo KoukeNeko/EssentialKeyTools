@@ -26,6 +26,7 @@ object UiLabels {
         KeyAction.ToggleFlashlight.ID -> R.string.action_toggle_flashlight
         KeyAction.TakeScreenshot.ID -> R.string.action_take_screenshot
         KeyAction.LockScreen.ID -> R.string.action_lock_screen
+        KeyAction.OpenQuickSettings.ID -> R.string.action_open_quick_settings
         KeyAction.MediaPlayPause.ID -> R.string.action_media_play_pause
         KeyAction.MediaNext.ID -> R.string.action_media_next
         KeyAction.MediaPrevious.ID -> R.string.action_media_previous
@@ -48,6 +49,7 @@ object UiLabels {
         KeyAction.ToggleFlashlight,
         KeyAction.TakeScreenshot,
         KeyAction.LockScreen,
+        KeyAction.OpenQuickSettings,
         KeyAction.MediaPlayPause,
         KeyAction.MediaNext,
         KeyAction.MediaPrevious,

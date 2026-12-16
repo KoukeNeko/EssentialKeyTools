@@ -63,7 +63,7 @@
     <string name="onboarding_permission_data_label">Information the service receives</string>
     <string name="onboarding_permission_data_body">When enabled, the app receives which hardware key was pressed or released and when the event happened. It uses this information only to confirm that the key is the Essential Key, recognize a single, double, triple, or long press, and run the shortcut you selected.</string>
     <string name="onboarding_permission_actions_label">What the app can do</string>
-    <string name="onboarding_permission_actions_body">The app uses accessibility to take a screenshot or lock the screen only if you assigned that action to a shortcut. It does not choose or run other actions on its own.</string>
+    <string name="onboarding_permission_actions_body">The app uses accessibility to take a screenshot, lock the screen, or open Quick Settings only if you assigned that action to a shortcut. It does not choose or run other actions on its own.</string>
     <string name="onboarding_permission_privacy_label">Storage and sharing</string>
     <string name="onboarding_permission_privacy_body">Key events are processed immediately on your device and are not stored, uploaded, or shared. Of the information the accessibility service receives, only the Essential Key identifier you confirm in Key Setup is stored on your device. The app does not read screen content, text fields, or text you type.</string>
     <string name="onboarding_permission_next_label">What happens after consent</string>
@@ -74,7 +74,7 @@
 
     <!-- Accessibility enable flow -->
     <string name="a11y_disclosure_title">Before using the accessibility service</string>
-    <string name="a11y_disclosure_body">To let the Essential Key run shortcuts while this app is not open, Essential Key Tools needs Android’s accessibility service (AccessibilityService API).\n\nWhen enabled, the app receives which hardware key was pressed or released and when the event happened. It uses this information only to confirm that the key is the Essential Key, recognize a single, double, triple, or long press, and run the shortcut you selected.\n\nKey events are processed immediately on your device and are not stored, uploaded, or shared. Only the Essential Key identifier you confirm in Key Setup is stored on your device. The app does not read screen content, text fields, or text you type.\n\nThe app uses accessibility to take a screenshot or lock the screen only if you assigned that action to a shortcut. It does not choose or run other actions on its own.</string>
+    <string name="a11y_disclosure_body">To let the Essential Key run shortcuts while this app is not open, Essential Key Tools needs Android’s accessibility service (AccessibilityService API).\n\nWhen enabled, the app receives which hardware key was pressed or released and when the event happened. It uses this information only to confirm that the key is the Essential Key, recognize a single, double, triple, or long press, and run the shortcut you selected.\n\nKey events are processed immediately on your device and are not stored, uploaded, or shared. Only the Essential Key identifier you confirm in Key Setup is stored on your device. The app does not read screen content, text fields, or text you type.\n\nThe app uses accessibility to take a screenshot, lock the screen, or open Quick Settings only if you assigned that action to a shortcut. It does not choose or run other actions on its own.</string>
     <string name="a11y_disclosure_question">Do you agree to Essential Key Tools using the accessibility service to detect the Essential Key and run the shortcuts you set?</string>
     <string name="a11y_disclosure_use_accessibility">Agree: use accessibility service</string>
     <string name="a11y_disclosure_continue_without_accessibility">Decline: don\'t use accessibility service</string>
@@ -120,6 +120,7 @@
     <string name="action_toggle_flashlight">Toggle flashlight</string>
     <string name="action_take_screenshot">Take screenshot</string>
     <string name="action_lock_screen">Lock screen</string>
+    <string name="action_open_quick_settings">Open Quick Settings</string>
     <string name="action_media_play_pause">Play / pause media</string>
     <string name="action_media_next">Next track</string>
     <string name="action_media_previous">Previous track</string>
@@ -173,6 +174,7 @@
     <string name="error_flashlight_unavailable">Flashlight unavailable</string>
     <string name="error_screenshot_failed">Screenshot failed</string>
     <string name="error_lock_screen_failed">Could not lock screen</string>
+    <string name="error_quick_settings_failed">Could not open Quick Settings</string>
     <string name="error_media_unavailable">Media control unavailable</string>
     <string name="error_ringer_unavailable">Ringer control unavailable</string>
     <string name="error_camera_unavailable">Camera app not found</string>
