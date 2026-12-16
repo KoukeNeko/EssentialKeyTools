@@ -16,15 +16,12 @@ object NothingConsumerPackages {
     const val ESSENTIAL_RECORDER = "com.nothing.ntessentialrecorder"
 
     /** Essential intelligence — reported as an additional consumer on Phone (3a) Lite. */
-    const val ESSENTIAL_INTELLIGENCE = "com.essentialintelligence"
+    const val ESSENTIAL_INTELLIGENCE = "com.nothing.essentialintelligence"
 
     /** Package-name prefix used to discover Nothing consumers dynamically via `pm list packages`. */
     const val NOTHING_PACKAGE_PREFIX = "com.nothing"
 
-    /**
-     * Every candidate consumer to probe. [ESSENTIAL_INTELLIGENCE] is included even though it lacks
-     * the [NOTHING_PACKAGE_PREFIX] because on some models it is a separate consumer package.
-     */
+    /** Every candidate consumer to probe. */
     val CANDIDATES: List<String> = listOf(
         ESSENTIAL_SPACE,
         ESSENTIAL_RECORDER,

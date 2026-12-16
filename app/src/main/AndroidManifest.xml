@@ -25,7 +25,7 @@
              each must be visible under Android 11+ package-visibility rules. -->
         <package android:name="com.nothing.ntessentialspace" />
         <package android:name="com.nothing.ntessentialrecorder" />
-        <package android:name="com.essentialintelligence" />
+        <package android:name="com.nothing.essentialintelligence" />
 
         <!-- The Glyph Matrix SDK binds com.nothing.thirdparty/.GlyphService by action; without this
              the bind silently fails under Android 11+ package-visibility rules (no exception, no
