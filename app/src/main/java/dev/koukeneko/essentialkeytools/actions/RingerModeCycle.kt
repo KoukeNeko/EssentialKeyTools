@@ -17,3 +17,20 @@ internal fun nextRingerMode(currentMode: Int, policyAccessGranted: Boolean): Int
         if (policyAccessGranted) AudioManager.RINGER_MODE_SILENT else AudioManager.RINGER_MODE_NORMAL
     else -> AudioManager.RINGER_MODE_NORMAL
 }
+
+/**
+ * The ringer mode the mute toggle should switch to, or null when no switch is legal. Anything
+ * already quiet (ringer not normal, or media muted) counts as muted, so the next press restores
+ * normal sound. Muting lands on silent only with Notification-Policy access, for the same reason
+ * as [nextRingerMode]; without it, vibrate is the quietest reachable mode.
+ */
+internal fun muteToggleRingerMode(
+    currentMode: Int,
+    mediaMuted: Boolean,
+    policyAccessGranted: Boolean
+): Int? = when {
+    currentMode == AudioManager.RINGER_MODE_SILENT && !policyAccessGranted -> null
+    currentMode != AudioManager.RINGER_MODE_NORMAL || mediaMuted -> AudioManager.RINGER_MODE_NORMAL
+    policyAccessGranted -> AudioManager.RINGER_MODE_SILENT
+    else -> AudioManager.RINGER_MODE_VIBRATE
+}

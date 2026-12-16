@@ -134,7 +134,9 @@ fun HomeScreen(
             singlePressLocked = unlockStatus != UnlockStatus.FREED,
             onEditGesture = onEditGesture
         )
-        if (actionMap.isMapped(KeyAction.RingerCycle) && !notificationPolicyAccessGranted) {
+        val ringerActionMapped =
+            actionMap.isMapped(KeyAction.RingerCycle) || actionMap.isMapped(KeyAction.ToggleMute)
+        if (ringerActionMapped && !notificationPolicyAccessGranted) {
             Spacer(modifier = Modifier.height(CARD_GAP))
             NotificationPolicyCard()
         }

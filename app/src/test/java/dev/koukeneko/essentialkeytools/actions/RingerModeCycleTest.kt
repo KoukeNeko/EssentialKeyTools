@@ -57,4 +57,39 @@ class RingerModeCycleTest {
             nextRingerMode(unknownMode, policyAccessGranted = true)
         )
     }
+
+    @Test
+    fun muteGoesToSilentWithPolicyAccess() {
+        assertEquals(
+            AudioManager.RINGER_MODE_SILENT,
+            muteToggleRingerMode(AudioManager.RINGER_MODE_NORMAL, mediaMuted = false, policyAccessGranted = true)
+        )
+    }
+
+    @Test
+    fun muteFallsBackToVibrateWithoutPolicyAccess() {
+        assertEquals(
+            AudioManager.RINGER_MODE_VIBRATE,
+            muteToggleRingerMode(AudioManager.RINGER_MODE_NORMAL, mediaMuted = false, policyAccessGranted = false)
+        )
+    }
+
+    @Test
+    fun anyQuietStateUnmutesToNormal() {
+        assertEquals(
+            AudioManager.RINGER_MODE_NORMAL,
+            muteToggleRingerMode(AudioManager.RINGER_MODE_VIBRATE, mediaMuted = false, policyAccessGranted = false)
+        )
+        assertEquals(
+            AudioManager.RINGER_MODE_NORMAL,
+            muteToggleRingerMode(AudioManager.RINGER_MODE_NORMAL, mediaMuted = true, policyAccessGranted = false)
+        )
+    }
+
+    @Test
+    fun silentCannotUnmuteWithoutPolicyAccess() {
+        assertNull(
+            muteToggleRingerMode(AudioManager.RINGER_MODE_SILENT, mediaMuted = true, policyAccessGranted = false)
+        )
+    }
 }

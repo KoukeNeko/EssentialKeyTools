@@ -14,6 +14,7 @@ What each press can do
 * Lock the screen
 * Play or pause, skip to the next or previous track
 * Cycle the ringer between ring, vibrate and silent
+* Toggle mute
 
 Built for the key you have
 

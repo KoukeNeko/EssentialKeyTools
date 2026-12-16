@@ -124,6 +124,7 @@
     <string name="action_media_next">Next track</string>
     <string name="action_media_previous">Previous track</string>
     <string name="action_ringer_cycle">Cycle ringer mode</string>
+    <string name="action_toggle_mute">Toggle mute</string>
     <string name="action_toggle_glyph_light">Toggle Glyph light</string>
 
     <!-- Home: gestures + unlock -->
@@ -137,10 +138,10 @@
     <string name="unlock_status_locked">SINGLE PRESS — LOCKED</string>
     <string name="unlock_status_none">NO CONSUMER PACKAGES FOUND</string>
 
-    <!-- Home: Do Not Disturb access (shown only while the ringer-cycle action needs it) -->
+    <!-- Home: Do Not Disturb access (shown only while a ringer action needs it) -->
     <string name="section_dnd_access">Do Not Disturb access</string>
     <string name="dnd_access_not_granted">DND ACCESS — NOT GRANTED</string>
-    <string name="dnd_access_body">Android requires Do Not Disturb access before any app can switch the ringer to silent. Without it the cycle stays between ring and vibrate, and it cannot leave silent mode at all. The app changes the ringer only when you trigger the action you assigned.</string>
+    <string name="dnd_access_body">Android requires Do Not Disturb access before any app can switch the ringer to silent. Without it the ringer only switches between ring and vibrate, and cannot leave silent mode at all. The app changes the ringer only when you trigger the action you assigned.</string>
     <string name="action_open_dnd_access_settings">Open Do Not Disturb access</string>
     <string name="dnd_access_settings_unavailable">Could not open Do Not Disturb access settings.</string>
 

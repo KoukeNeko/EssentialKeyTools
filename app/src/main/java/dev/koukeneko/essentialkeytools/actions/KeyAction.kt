@@ -70,6 +70,15 @@ sealed interface KeyAction {
         const val ID: String = "ringer_cycle"
     }
 
+    /**
+     * Switches between normal sound and mute: media is muted and the ringer goes to silent (or
+     * vibrate without Do Not Disturb access). Alarms are left alone.
+     */
+    data object ToggleMute : KeyAction {
+        override val id: String = ID
+        const val ID: String = "toggle_mute"
+    }
+
     /** Toggles the whole Glyph Matrix on steady, as a light. Only offered on Glyph hardware. */
     data object ToggleGlyphLight : KeyAction {
         override val id: String = ID
@@ -91,6 +100,7 @@ sealed interface KeyAction {
             MediaNext.ID -> MediaNext
             MediaPrevious.ID -> MediaPrevious
             RingerCycle.ID -> RingerCycle
+            ToggleMute.ID -> ToggleMute
             ToggleGlyphLight.ID -> ToggleGlyphLight
             else -> None
         }

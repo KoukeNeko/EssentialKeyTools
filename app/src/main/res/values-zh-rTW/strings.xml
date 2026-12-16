@@ -124,6 +124,7 @@
     <string name="action_media_next">下一首</string>
     <string name="action_media_previous">上一首</string>
     <string name="action_ringer_cycle">循環鈴聲模式</string>
+    <string name="action_toggle_mute">切換靜音</string>
     <string name="action_toggle_glyph_light">切換 Glyph 燈光</string>
 
     <!-- Home: gestures + unlock -->
@@ -137,10 +138,10 @@
     <string name="unlock_status_locked">按一下 — 已鎖定</string>
     <string name="unlock_status_none">找不到消費者套件</string>
 
-    <!-- Home: Do Not Disturb access (shown only while the ringer-cycle action needs it) -->
+    <!-- Home: Do Not Disturb access (shown only while a ringer action needs it) -->
     <string name="section_dnd_access">請勿打擾存取權</string>
     <string name="dnd_access_not_granted">請勿打擾存取權 — 尚未授予</string>
-    <string name="dnd_access_body">Android 規定任何 App 要把鈴聲切到靜音都必須先取得「請勿打擾」存取權。沒有這個權限時,循環只會在響鈴與震動之間切換,而且完全無法離開靜音模式。App 只有在你觸發自己指派的動作時才會變更鈴聲模式。</string>
+    <string name="dnd_access_body">Android 規定任何 App 要把鈴聲切到靜音都必須先取得「請勿打擾」存取權。沒有這個權限時,鈴聲只會在響鈴與震動之間切換,而且完全無法離開靜音模式。App 只有在你觸發自己指派的動作時才會變更鈴聲模式。</string>
     <string name="action_open_dnd_access_settings">開啟請勿打擾存取權設定</string>
     <string name="dnd_access_settings_unavailable">無法開啟請勿打擾存取權設定。</string>
 

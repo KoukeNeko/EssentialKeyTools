@@ -62,6 +62,7 @@ class ActionExecutor(
             is KeyAction.MediaNext -> dispatchMediaKey(KeyEvent.KEYCODE_MEDIA_NEXT)
             is KeyAction.MediaPrevious -> dispatchMediaKey(KeyEvent.KEYCODE_MEDIA_PREVIOUS)
             is KeyAction.RingerCycle -> cycleRingerMode()
+            is KeyAction.ToggleMute -> toggleMute()
             is KeyAction.ToggleGlyphLight -> toggleGlyphLight()
         }
     }
@@ -196,6 +197,33 @@ class ActionExecutor(
         if (!policyAccessGranted) {
             showSilentUnavailableHintOnce()
         }
+    }
+
+    private fun toggleMute() {
+        val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+        if (audioManager == null) {
+            toast(R.string.error_ringer_unavailable)
+            return
+        }
+        val targetMode = muteToggleRingerMode(
+            currentMode = audioManager.ringerMode,
+            mediaMuted = audioManager.isStreamMute(AudioManager.STREAM_MUSIC),
+            policyAccessGranted = notificationPolicyAccessGranted()
+        )
+        if (targetMode == null) {
+            toast(R.string.hint_ringer_silent_exit_needs_policy)
+            return
+        }
+        if (!applyRingerMode(audioManager, targetMode)) {
+            toast(R.string.error_ringer_change_denied)
+            return
+        }
+        val mediaDirection = if (targetMode == AudioManager.RINGER_MODE_NORMAL) {
+            AudioManager.ADJUST_UNMUTE
+        } else {
+            AudioManager.ADJUST_MUTE
+        }
+        audioManager.adjustStreamVolume(AudioManager.STREAM_MUSIC, mediaDirection, 0)
     }
 
     /**

@@ -56,7 +56,7 @@ as consent.
 
 Give single press, double press, triple press, and long press their own actions. Launch an app,
 toggle the flashlight, take a screenshot, lock the screen, play or pause, skip to the next or
-previous track, or cycle the ringer between ring, vibrate, and silent.
+previous track, cycle the ringer between ring, vibrate, and silent, or toggle mute.
 
 ### Three gestures with nothing to disable
 
@@ -202,7 +202,7 @@ single-press remapping.
   on the verified installation source.
 - **`VIBRATE`** - plays haptic feedback when you turn it on.
 - **`ACCESS_NOTIFICATION_POLICY`** - Do Not Disturb access, which Android requires before an app can
-  switch the ringer to silent. Only the ringer-cycle action uses it.
+  switch the ringer to silent. Only the ringer-cycle and mute actions use it.
 - **`com.nothing.ketchum.permission.ENABLE`** - connects to Nothing's Glyph Matrix service for the
   Glyph light action.
 - **`moe.shizuku.manager.permission.API_V23`** - optional. Only when Shizuku is running and you grant
