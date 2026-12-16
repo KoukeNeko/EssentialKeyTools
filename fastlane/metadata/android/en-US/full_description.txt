@@ -15,6 +15,7 @@ What each press can do
 * Play or pause, skip to the next or previous track
 * Cycle the ringer between ring, vibrate and silent
 * Toggle mute
+* Open the camera or the voice assistant
 
 Built for the key you have
 

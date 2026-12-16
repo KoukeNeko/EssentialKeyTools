@@ -56,7 +56,8 @@ as consent.
 
 Give single press, double press, triple press, and long press their own actions. Launch an app,
 toggle the flashlight, take a screenshot, lock the screen, play or pause, skip to the next or
-previous track, cycle the ringer between ring, vibrate, and silent, or toggle mute.
+previous track, cycle the ringer between ring, vibrate, and silent, toggle mute, open the camera,
+or start the voice assistant.
 
 ### Three gestures with nothing to disable
 

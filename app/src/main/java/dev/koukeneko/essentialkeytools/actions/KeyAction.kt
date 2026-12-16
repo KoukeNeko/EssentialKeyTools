@@ -79,6 +79,18 @@ sealed interface KeyAction {
         const val ID: String = "toggle_mute"
     }
 
+    /** Opens the camera, in its secure lock-screen mode while the device is locked. */
+    data object OpenCamera : KeyAction {
+        override val id: String = ID
+        const val ID: String = "open_camera"
+    }
+
+    /** Starts the default voice assistant listening. */
+    data object OpenVoiceAssistant : KeyAction {
+        override val id: String = ID
+        const val ID: String = "open_voice_assistant"
+    }
+
     /** Toggles the whole Glyph Matrix on steady, as a light. Only offered on Glyph hardware. */
     data object ToggleGlyphLight : KeyAction {
         override val id: String = ID
@@ -101,6 +113,8 @@ sealed interface KeyAction {
             MediaPrevious.ID -> MediaPrevious
             RingerCycle.ID -> RingerCycle
             ToggleMute.ID -> ToggleMute
+            OpenCamera.ID -> OpenCamera
+            OpenVoiceAssistant.ID -> OpenVoiceAssistant
             ToggleGlyphLight.ID -> ToggleGlyphLight
             else -> None
         }

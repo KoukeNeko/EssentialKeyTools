@@ -31,6 +31,8 @@ object UiLabels {
         KeyAction.MediaPrevious.ID -> R.string.action_media_previous
         KeyAction.RingerCycle.ID -> R.string.action_ringer_cycle
         KeyAction.ToggleMute.ID -> R.string.action_toggle_mute
+        KeyAction.OpenCamera.ID -> R.string.action_open_camera
+        KeyAction.OpenVoiceAssistant.ID -> R.string.action_open_voice_assistant
         KeyAction.ToggleGlyphLight.ID -> R.string.action_toggle_glyph_light
         else -> R.string.action_none
     }
@@ -51,6 +53,8 @@ object UiLabels {
         KeyAction.MediaPrevious,
         KeyAction.RingerCycle,
         KeyAction.ToggleMute,
+        KeyAction.OpenCamera,
+        KeyAction.OpenVoiceAssistant,
         KeyAction.ToggleGlyphLight
     )
 }

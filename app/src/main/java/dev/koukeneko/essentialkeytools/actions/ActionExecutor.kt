@@ -1,6 +1,7 @@
 package dev.koukeneko.essentialkeytools.actions
 
 import android.accessibilityservice.AccessibilityService
+import android.app.KeyguardManager
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
@@ -8,6 +9,7 @@ import android.hardware.camera2.CameraAccessException
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.media.AudioManager
+import android.provider.MediaStore
 import android.util.Log
 import android.view.KeyEvent
 import android.widget.Toast
@@ -63,6 +65,11 @@ class ActionExecutor(
             is KeyAction.MediaPrevious -> dispatchMediaKey(KeyEvent.KEYCODE_MEDIA_PREVIOUS)
             is KeyAction.RingerCycle -> cycleRingerMode()
             is KeyAction.ToggleMute -> toggleMute()
+            is KeyAction.OpenCamera -> openCamera()
+            is KeyAction.OpenVoiceAssistant -> startActivity(
+                Intent(Intent.ACTION_VOICE_COMMAND),
+                R.string.error_voice_assistant_unavailable
+            )
             is KeyAction.ToggleGlyphLight -> toggleGlyphLight()
         }
     }
@@ -74,12 +81,26 @@ class ActionExecutor(
             toast(R.string.error_app_not_found)
             return
         }
-        launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        startActivity(launchIntent, R.string.error_app_not_found)
+    }
+
+    private fun openCamera() {
+        val keyguardManager = context.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+        val action = if (keyguardManager?.isKeyguardLocked == true) {
+            MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA_SECURE
+        } else {
+            MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA
+        }
+        startActivity(Intent(action), R.string.error_camera_unavailable)
+    }
+
+    private fun startActivity(intent: Intent, failureMessageRes: Int) {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         try {
-            context.startActivity(launchIntent)
+            context.startActivity(intent)
         } catch (error: android.content.ActivityNotFoundException) {
-            Log.w(TAG, "Activity not found launching $packageName", error)
-            toast(R.string.error_app_not_found)
+            Log.w(TAG, "No activity for $intent", error)
+            toast(failureMessageRes)
         }
     }
 
