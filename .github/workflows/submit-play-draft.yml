@@ -17,14 +17,26 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: google-github-actions/auth@v3
+      - name: Install Google authentication library
+        run: python3 -m pip install 'google-auth[requests]>=2.35,<3'
+
+      - name: Authenticate with the Play service account
         id: auth
-        with:
-          credentials_json: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
-          create_credentials_file: false
-          export_environment_variables: false
+        env:
+          PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        shell: python
+        run: |
+          import json, os
+          from google.oauth2.service_account import Credentials
+          from google.auth.transport.requests import Request
+          credentials = Credentials.from_service_account_info(
+              json.loads(os.environ["PLAY_JSON"]),
+              scopes=["https://www.googleapis.com/auth/androidpublisher"],
+          )
+          credentials.refresh(Request())
+          print(f"::add-mask::{credentials.token}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"access_token={credentials.token}", file=output)
 
       - name: Verify and submit existing production draft
         shell: bash
