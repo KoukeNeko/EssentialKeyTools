@@ -1,15 +1,16 @@
 新功能與改進
 
-🎛️ 新增「自訂」震動等級：自行設計次數、長度、頻率與振幅。
-
-📳 新增選項：只在執行動作時震動。
-
-🔓 解鎖精靈可透過 Shizuku 停用與還原 Essential Space 與 Recorder。
+🎛️ 新增四種動作：切換靜音、開啟相機、語音助理及開啟快速設定。
+🎨 支援 Material You 動態配色。
+🔒 新增「只在解鎖時執行動作」選項。
+⚙️ 全新的設定頁面。
+🧭 浮動式導覽列，捲動時自動縮小。
+🔓 改善 Shizuku 操作引導。
 
 錯誤修正
 
-📳 輕、中、強震動回饋在各機型上都有明顯差異，Phone (4a) 的「中」也會震動了。
+🐛 修正 Essential intelligence 偵測問題。
 
 貢獻者
 
-🙏 感謝 @Astrid-starr (#6)、@maurice1 (#4)。
+🙏 感謝 @AstridStarr、@DonBattino452、@nooxiano 及 @ZeeD！

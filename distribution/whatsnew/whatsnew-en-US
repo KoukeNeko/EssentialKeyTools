@@ -1,15 +1,16 @@
 New features & improvements
 
-🎛️ New Custom haptic level: design your own vibration (pulses, length, frequency, amplitude).
-
-📳 New option to vibrate only when an action runs.
-
-🔓 The unlock wizard can now disable and restore Essential Space and Recorder through Shizuku.
+🎛️ Four new actions: toggle mute, open camera, voice assistant and Quick Settings.
+🎨 Material You dynamic colors.
+🔒 Run actions only when unlocked.
+⚙️ New Settings page.
+🧭 Floating navigation bar that shrinks while scrolling.
+🔓 Improved Shizuku guidance.
 
 Bug fixes
 
-📳 Light, Medium and Strong haptics now feel different on every phone, and Medium now works on the Phone (4a).
+🐛 Fixed Essential intelligence detection.
 
 Contributors
 
-🙏 Thanks to @Astrid-starr (#6) and @maurice1 (#4).
+🙏 Thanks to @AstridStarr, @DonBattino452, @nooxiano and @ZeeD!
