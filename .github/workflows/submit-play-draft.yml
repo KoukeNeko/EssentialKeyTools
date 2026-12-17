@@ -1,0 +1,66 @@
+name: Submit Play production draft
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: Exact production draft version code to submit for full rollout
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency: play-production
+
+jobs:
+  submit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: google-github-actions/auth@v3
+        id: auth
+        with:
+          credentials_json: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+          create_credentials_file: false
+          export_environment_variables: false
+
+      - name: Verify and submit existing production draft
+        shell: bash
+        env:
+          CODE: ${{ inputs.version_code }}
+          TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          set -euo pipefail
+          [[ "$CODE" =~ ^[1-9][0-9]*$ ]]
+          api() {
+            curl --silent --show-error --fail-with-body -H "Authorization: Bearer $TOKEN" \
+              -H 'Content-Type: application/json' "$@" || {
+              echo "::error::Google Play API request failed" >&2
+              return 1
+            }
+          }
+          base=https://androidpublisher.googleapis.com/androidpublisher/v3/applications/dev.koukeneko.essentialkeytools/edits
+          api -d '{}' "$base" > edit.json
+          edit="$base/$(jq -er '.id' edit.json)"
+          trap 'api -X DELETE "$edit" >/dev/null || true' EXIT
+          track="$edit/tracks/production"
+          api "$track" > track.json
+          jq '.releases[] | {status,versionCodes}' track.json
+          # Preserve localized notes and target only the requested draft.
+          jq -e --arg code "$CODE" '
+            select(.track == "production") |
+            select(all(.releases[]; .status == "draft" or .status == "completed")) |
+            select(all(.releases[] | select(.status == "completed") | .versionCodes[]; tonumber < ($code | tonumber))) |
+            .releases |= map(select(.status == "draft")) |
+            select(.releases | length == 1) |
+            select(.releases[0].versionCodes == [$code]) |
+            .releases[0].status = "completed"
+          ' track.json > submit.json
+          api -X PUT --data-binary @submit.json "$track" > updated.json
+          jq -e --arg code "$CODE" 'any(.releases[]; .status == "completed" and .versionCodes == [$code])' updated.json
+          api -X POST "$edit:validate"
+          api -X POST "$edit:commit"
+          trap - EXIT
+          echo "Google Play accepted production submission for $CODE." >> "$GITHUB_STEP_SUMMARY"

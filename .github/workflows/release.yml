@@ -155,12 +155,8 @@ jobs:
               --title "Essential Key Tools ${TAG}" --notes-file "$NOTES"
           fi
 
-      # Continuous deployment to Google Play. Runs only when the Play service-account secret is set,
-      # so tagging still works before CD is configured. Uploads to the PRODUCTION track as a DRAFT.
-      # Play now sends this app's edits for review automatically and rejects the request outright if
-      # changesNotSentForReview is set, so the parameter is gone. The release is still uploaded as a
-      # draft, which does not roll out on its own: completing it stays a Play Console action. The
-      # Play "what's new" text comes from distribution/whatsnew/whatsnew-<lang>.
+      # Stable tags submit a full production rollout. Keep prereleases as drafts.
+      # Omit changesNotSentForReview because Play automatically submits this app's edits.
       - name: Check for Play credentials
         id: play
         env:
@@ -173,7 +169,7 @@ jobs:
             echo "PLAY_SERVICE_ACCOUNT_JSON not set — skipping Play upload."
           fi
 
-      # Create the version-specific production draft before Supply selects it for listing updates.
+      # Upload the version-specific production release before Supply selects it for listing updates.
       - name: Upload the AAB to Google Play (production track)
         if: steps.play.outputs.ready == 'true'
         uses: r0adkll/upload-google-play@v1
@@ -182,11 +178,11 @@ jobs:
           packageName: dev.koukeneko.essentialkeytools
           releaseFiles: app/build/outputs/bundle/release/app-release.aab
           tracks: production
-          status: draft
+          status: ${{ contains(steps.resolve.outputs.tag, '-') && 'draft' || 'completed' }}
           whatsNewDirectory: distribution/whatsnew
 
       # upload-google-play publishes the binary and per-version notes, but not the store listing.
-      # Supply then syncs the reviewed description and screenshots without requesting review.
+      # Supply then syncs the reviewed description and screenshots.
       - name: Set up Ruby for Play metadata
         if: steps.play.outputs.ready == 'true'
         uses: ruby/setup-ruby@v1
@@ -221,5 +217,4 @@ jobs:
             --skip_upload_apk \
             --skip_upload_aab \
             --skip_upload_changelogs \
-            --skip_upload_images \
-            --changes_not_sent_for_review
+            --skip_upload_images
